@@ -346,6 +346,7 @@ environment.systemPackages = with pkgs; [
     imv # image viewer
     libreoffice
     mpd # audio engine
+    (callPackage ./metrolist.nix { }) # youtube music frontend module
 
     # Multimedia editing
     shotcut # fast video editing (ffmpeg ultra compatible or sth)
