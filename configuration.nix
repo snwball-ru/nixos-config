@@ -1,9 +1,4 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, pkgs, ... }:
-
 
 let
 	unstable = import <nixos-unstable> { config = config.nixpkgs.config; };
@@ -51,6 +46,9 @@ let
   };
 in
 
+# NixOS
+# nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -58,7 +56,7 @@ in
 	"${noctaliaGreeterSrc}/nix/nixos-module.nix"
     ];
 
-  #Boot
+  # Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.resumeDevice = "/dev/disk/by-uuid/d9e4400c-e55e-49e2-98bb-ef5528caf429";
@@ -107,13 +105,9 @@ services.lact.enable = true;
 	enable = true;
 	powerOnBoot = true;
   };
-  
-  # Set your time zone.
+# Localization 
   time.timeZone = "Europe/Moscow";
-
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "ru_RU.UTF-8";
     LC_IDENTIFICATION = "ru_RU.UTF-8";
@@ -126,14 +120,13 @@ services.lact.enable = true;
     LC_TIME = "ru_RU.UTF-8";
   };
 
-  # Enable CUPS to print documents.
-  services.printing.enable = false;
-
-  i18n.inputMethod = {
+i18n.inputMethod = {
   enable = true;
   type = "ibus";
 };
 
+# External devices
+  services.printing.enable = false;
   networking.firewall.trustedInterfaces = [ "waydroid0" ];
 
 # Keyboard
@@ -260,18 +253,45 @@ fonts.packages = with pkgs; [
 
   programs.bash.enable = true;
 
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-      configure = {
-    packages.myPlugins.start = [ pkgs.vimPlugins.gruvbox-nvim ];
+programs.neovim = {
+  enable = true;
+  defaultEditor = true;
+  configure = {
+    packages.myPlugins.start = with pkgs.vimPlugins; [
+      gruvbox-nvim
+      render-markdown-nvim
+      no-neck-pain-nvim
+    ];
     customRC = ''
       set termguicolors
       set background=dark
       colorscheme gruvbox
+
+      let mapleader = " "
+      set conceallevel=2
+      set nowrap
+
+      " Soft-wrap prose like Obsidian, only for markdown
+      autocmd FileType markdown setlocal wrap linebreak breakindent nolist spell
+      autocmd FileType markdown nnoremap <buffer> j gj
+      autocmd FileType markdown nnoremap <buffer> k gk
+
+      " Toggles
+      nnoremap <leader>mr :RenderMarkdown toggle<CR>
+      nnoremap <leader>mw :NoNeckPain<CR>
+
+      lua << EOF
+      require("render-markdown").setup({
+        -- raw text on the cursor line while editing, like Live Preview
+        anti_conceal = { enabled = true },
+      })
+      require("no-neck-pain").setup({
+        width = 90,   -- readable column width in characters
+      })
+      EOF
     '';
-    };
   };
+};
 
   programs.obs-studio = {
   enable = true;
@@ -303,41 +323,41 @@ services.zerotierone.enable = true;
 
 
 environment.systemPackages = with pkgs; [
-    unstable.noctalia # shell
-    kitty # terminal
-    obsidian # notes
-    telegram-desktop
-    figma-linux
-    audacity
-    yt-dlp
-    qbittorrent
-    exiftool
-    yazi # CLI file manager
-    xdg-desktop-portal # already pulled in by xdg.portal.enable above; kept explicit since you listed it
-    cliphist # clipboard
-    grim
-    slurp
-    p7zip # archiving
-    texlive.combined.scheme-full
-    bibata-cursors   # cursor theme referenced by the greeter config above
-    xwayland-satellite # xorg and wayland compatibility
-    zen-browser.default # web browser
-    osu-lazer-bin 
-    adwaita-icon-theme # noctalia-shell icons
-    hmcl # minecraft launcher
-    vesktop # vencord fork
-    udiskie # auto mounting disks
-    jdk8 # older java for minecraft
-    flacon # .cue splitting
-    git
-    chromium # for testing and keyboard mappping
-    tempora # osu timing instrument
-    scrcpy # android camera
-    android-tools # android debugging
-    openvpn
-    beets # collection manager
-    ffmpeg
-    chromaprint
+	unstable.noctalia # shell
+	kitty # terminal
+	obsidian # notes
+	telegram-desktop
+	figma-linux
+	audacity
+	yt-dlp
+	qbittorrent
+	exiftool
+	yazi # CLI file manager
+	xdg-desktop-portal
+	cliphist # clipboard
+	grim
+	slurp
+	p7zip # archiving
+	texlive.combined.scheme-full
+	bibata-cursors   # cursor theme referenced by the greeter config above
+	xwayland-satellite # xorg and wayland compatibility
+	zen-browser.default # web browser
+	osu-lazer-bin 
+	adwaita-icon-theme # noctalia-shell icons
+	hmcl # minecraft launcher
+	vesktop # vencord fork
+	udiskie # auto mounting disks
+	jdk8 # older java for minecraft
+	flacon # .cue splitting
+	git
+	chromium # for testing and keyboard mappping
+	tempora # osu timing instrument
+	scrcpy # android camera
+	android-tools # android debugging
+	openvpn
+	beets # collection manager
+	ffmpeg
+	chromaprint
 
     # Multimedia
     ncmpcpp # audio frontend
@@ -368,10 +388,12 @@ environment.systemPackages = with pkgs; [
 programs.nix-ld.enable = true;
 programs.nix-ld.libraries = with pkgs; [
   stdenv.cc.cc.lib
+  icu
   # --- Graphics Drivers & OpenGL ---
   libGL
   libglvnd
   mesa
+  
   # --- Windowing & Input (X11/Wayland dependencies for GLFW) ---
   xorg.libX11
   xorg.libXext
