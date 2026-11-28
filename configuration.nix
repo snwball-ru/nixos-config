@@ -240,6 +240,7 @@ fonts.packages = with pkgs; [
 
 # Programs
    virtualisation.waydroid.enable = true;
+   virtualisation.docker.enable = true;
 
   services.gvfs.enable = true; # for android device mounting
 
@@ -316,7 +317,7 @@ services.zerotierone.enable = true;
 # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."snwball" = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" "git" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "git" "docker" ];
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -324,6 +325,8 @@ services.zerotierone.enable = true;
 
 environment.systemPackages = with pkgs; [
 	unstable.noctalia # shell
+	winboat
+	freerdp
 	kitty # terminal
 	obsidian # notes
 	telegram-desktop
