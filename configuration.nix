@@ -222,6 +222,12 @@ environment.etc."xdg/xdg-desktop-portal-termfilechooser/config".text = ''
   default_dir=$HOME
 '';
 
+xdg.mime.defaultApplications = {
+  "video/x-matroska" = "mpv.desktop";
+  "video/webm" = "mpv.desktop";
+  "video/mp4" = "mpv.desktop";
+};
+
 fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-color-emoji
