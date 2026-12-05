@@ -27,6 +27,8 @@ let
       stdenv.cc.cc.lib fontconfig zlib openssl krb5 icu
     ];
 
+    dontStrip = true;
+
     runtimeDependencies = with pkgs; [
       xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXinerama
       xorg.libXrandr xorg.libXext xorg.libXrender
@@ -35,14 +37,16 @@ let
     ];
 
     installPhase = ''
-      mkdir -p $out/share/tempora $out/bin
-      cp -r Tempora-Linux data_Tempora_linuxbsd_x86_64 $out/share/tempora/
-      chmod +x $out/share/tempora/Tempora-Linux
-      rm -f $out/share/tempora/data_Tempora_linuxbsd_x86_64/libcoreclrtraceptprovider.so
-      makeWrapper $out/share/tempora/Tempora-Linux $out/bin/tempora \
+  mkdir -p $out/share/tempora $out/bin
+
+  cp -r ./* $out/share/tempora/
+  chmod +x $out/share/tempora/Tempora-Linux
+  rm -f $out/share/tempora/data_Tempora_linuxbsd_x86_64/libcoreclrtraceptprovider.so
+
+  makeWrapper $out/share/tempora/Tempora-Linux $out/bin/tempora \
     --set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT 1 \
     --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.icu pkgs.fontconfig pkgs.dbus ]}
-    '';
+	'';
   };
 in
 
