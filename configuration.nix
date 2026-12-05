@@ -320,6 +320,18 @@ services.zerotierone.enable = true;
 	musicDirectory = "/home/snwball/Music";
   };
 
+# Scroblling from mpd
+systemd.user.services.listenbrainz-mpd = {
+  description = "ListenBrainz submission client for MPD";
+  wantedBy = [ "default.target" ];
+  serviceConfig = {
+    ExecStart = "${pkgs.listenbrainz-mpd}/bin/listenbrainz-mpd";
+    Restart = "always";
+    RestartSec = 5;
+    Type = "notify";
+  };
+};
+
 # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."snwball" = {
     isNormalUser = true;
@@ -375,6 +387,7 @@ environment.systemPackages = with pkgs; [
     imv # image viewer
     libreoffice
     mpd # audio engine
+    listenbrainz-mpd # scrobbling from mpd
     (callPackage ./metrolist.nix { }) # youtube music frontend module
 
     # Multimedia editing
