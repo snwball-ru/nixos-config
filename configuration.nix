@@ -243,6 +243,9 @@ fonts.packages = with pkgs; [
     vista-fonts
     inter
     ipafont
+    (google-fonts.override {
+    fonts = [ "SpecialElite" "ArchivoBlack" "CourierPrime" ];
+  })
   ];
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
