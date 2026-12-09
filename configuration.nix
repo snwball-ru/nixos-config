@@ -386,7 +386,8 @@ environment.systemPackages = with pkgs; [
 
     # Multimedia
     ncmpcpp # audio frontend
-    sioyek # pdf viewer
+    # sioyek # pdf viewer
+    kdePackages.okular # pdf viewer + annotations
     mpv # media viewer
     imv # image viewer
     libreoffice
