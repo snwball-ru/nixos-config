@@ -301,6 +301,10 @@ programs.neovim = {
       })
       EOF
     '';
+    extraLuaConfig = ''
+    vim.opt.spell = true
+    vim.opt.spelllang = { "en", "ru" }
+  '';
   };
 };
 
