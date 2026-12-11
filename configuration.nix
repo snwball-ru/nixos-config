@@ -392,18 +392,15 @@ environment.systemPackages = with pkgs; [
 	chromaprint
 
     # Multimedia
-    ncmpcpp # audio frontend
-    # sioyek # pdf viewer
     kdePackages.okular # pdf viewer + annotations
     mpv # media viewer
     imv # image viewer
     libreoffice
+    ncmpcpp # audio frontend
     mpd # audio engine
     listenbrainz-mpd # scrobbling from mpd
     (callPackage ./metrolist.nix { }) # youtube music frontend module
-
-    # Multimedia editing
-    shotcut # fast video editing (ffmpeg ultra compatible or sth)
+    shotcut # fast video editing
     davinci-resolve # video editing
     krita # image editing
    
@@ -423,32 +420,29 @@ programs.nix-ld.enable = true;
 programs.nix-ld.libraries = with pkgs; [
   stdenv.cc.cc.lib
   icu
-  # --- Graphics Drivers & OpenGL ---
+  
   libGL
   libglvnd
   mesa
   
-  # --- Windowing & Input (X11/Wayland dependencies for GLFW) ---
   xorg.libX11
   xorg.libXext
   xorg.libXcursor
   xorg.libXrandr
   xorg.libXi
   glfw
-  # --- Audio & System Integrations ---
+  
   openal
   udev
   vulkan-loader
 ];
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
+  # SUID wrappers
    programs.mtr.enable = true;
    programs.gnupg.agent = {
      enable = true;
      enableSSHSupport = true;
    };
 
- system.stateVersion = "26.05"; # Did you read the comment?
-
+ system.stateVersion = "26.05";
 }
