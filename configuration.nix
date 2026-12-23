@@ -346,7 +346,7 @@ systemd.user.services.listenbrainz-mpd = {
 # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."snwball" = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" "git" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "git" ];
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -354,17 +354,14 @@ systemd.user.services.listenbrainz-mpd = {
 
 environment.systemPackages = with pkgs; [
 	unstable.noctalia # shell
-	winboat
 	freerdp
 	kitty # terminal
 	obsidian # notes
-	telegram-desktop
 	figma-linux
 	audacity
 	yt-dlp
 	qbittorrent
 	exiftool
-	yazi # CLI file manager
 	xdg-desktop-portal
 	cliphist # clipboard
 	grim
@@ -377,7 +374,6 @@ environment.systemPackages = with pkgs; [
 	osu-lazer-bin 
 	adwaita-icon-theme # noctalia-shell icons
 	hmcl # minecraft launcher
-	vesktop # vencord fork
 	udiskie # auto mounting disks
 	jdk8 # older java for minecraft
 	flacon # .cue splitting
@@ -389,9 +385,21 @@ environment.systemPackages = with pkgs; [
 	openvpn
 	beets # collection manager
 	ffmpeg
+	mediainfo
 	chromaprint
 
+	# Internet
+	concord-tui # tui discord client
+	vesktop # vencord fork
+	telegram-desktop
+
+	# Files
+	yazi # Rust CLI file manager
+	dua # CLI file size tree
+	soundconverter # audiofiles converter gui
+
     # Multimedia
+    kdePackages.kdenlive # video editing
     kdePackages.okular # pdf viewer + annotations
     mpv # media viewer
     imv # image viewer
@@ -403,8 +411,10 @@ environment.systemPackages = with pkgs; [
     shotcut # fast video editing
     davinci-resolve # video editing
     krita # image editing
-   
+    z-library-desktop # library client
+
     # script for rebuilding and pushing to git
+
     (pkgs.writeShellScriptBin "nrs" ''
     set -e
     cd /etc/nixos/
