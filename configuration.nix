@@ -387,16 +387,27 @@ environment.systemPackages = with pkgs; [
 	ffmpeg
 	mediainfo
 	chromaprint
+	
 
 	# Internet
 	concord-tui # tui discord client
 	vesktop # vencord fork
 	telegram-desktop
+	rustnet # network monitoring tool
 
 	# Files
 	yazi # Rust CLI file manager
 	dua # CLI file size tree
 	soundconverter # audiofiles converter gui
+
+		## Archivers
+		p7zip
+		gnutar
+		gzip
+		bzip2
+		xz
+		zstd
+		lz4
 
     # Multimedia
     kdePackages.kdenlive # video editing
@@ -412,6 +423,8 @@ environment.systemPackages = with pkgs; [
     davinci-resolve # video editing
     krita # image editing
     z-library-desktop # library client
+    basalt # tui obsidian
+    # zotero # citations COMROMISED, WAIT FOR UPDATE
 
     # script for rebuilding and pushing to git
 
